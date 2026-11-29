@@ -318,15 +318,4 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { passive: false }
   );
-const themeSwitch = document.getElementById("theme-switch");
-const themeLabel = document.getElementById("theme-label");
 
-themeSwitch.addEventListener("change", function () {
-  if (themeSwitch.checked) {
-    document.body.classList.add("dark-mode");
-    themeLabel.textContent = "Dark Mode";
-  } else {
-    document.body.classList.remove("dark-mode");
-    themeLabel.textContent = "Light Mode";
-  }
-});
