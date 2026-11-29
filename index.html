@@ -8,6 +8,16 @@
     name="description"
     content="Independent fan site for verified Grand Theft Auto VI news, official download &amp; device compatibility, India pricing, gallery links, and GTA V archive."
   />
+  <!-- Prevents flash of wrong theme before CSS/JS loads -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/png/jpg" href="https://i.postimg.cc/jj38NTTp/Jason-and-Lucia-Robbery-With-Logo-landscape.jpg" />
 </head>
@@ -29,7 +39,6 @@
   <header class="site-header">
     <div class="container nav-container">
       <a class="brand" href="#home" aria-label="MYGAME STORE Home">
-        <!-- Original geometric SVG emblem (coastal highway + sunset arc) -->
         <svg class="brand__icon" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
           <defs>
             <linearGradient id="sunsetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -44,11 +53,23 @@
           <path d="M10 31 H30" fill="none" stroke="#ff8c42" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
         </svg>
         <span class="brand__text">
-          <!-- SITE NAME: Edit here or update SITE_CONFIG.siteName in script.js -->
           <strong data-site-name>MYGAME STORE</strong>
-          <small>Independent GTA VI News & Updates</small>
+          <small>Independent GTA VI News &amp; Updates</small>
         </span>
       </a>
+
+      <!-- NEW: Dark / Light Mode Toggle Button -->
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to light mode"
+        title="Toggle dark/light theme"
+      >
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">&#9728;&#65039;</span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">&#127769;</span>
+        <span class="theme-toggle__label">Light</span>
+      </button>
 
       <button
         class="nav-toggle"
@@ -78,7 +99,6 @@
   <main id="main-content">
     <!-- 1. HOME / HERO SECTION -->
     <section id="home" class="hero">
-      <!-- Original CSS/SVG Sunset Skyline & Coastal Highway Backdrop -->
       <div class="hero__art" aria-hidden="true">
         <svg class="skyline-svg" viewBox="0 0 1200 320" preserveAspectRatio="none">
           <defs>
@@ -94,19 +114,17 @@
             </linearGradient>
           </defs>
           <circle cx="880" cy="145" r="110" fill="url(#sunGlow)" />
-          <!-- Stylized coastal city silhouette -->
           <path
             d="M0 320 L0 250 L45 250 L45 210 L85 210 L85 245 L120 245 L120 175 L165 175 L165 235 L210 235 L210 190 L255 190 L255 250 L315 250 L315 155 L365 155 L365 240 L420 240 L420 205 L475 205 L475 255 L560 255 L560 220 L620 220 L620 260 L710 260 L710 185 L765 185 L765 245 L825 245 L825 140 L875 140 L875 230 L930 230 L930 165 L985 165 L985 240 L1055 240 L1055 195 L1115 195 L1115 250 L1200 250 L1200 320 Z"
             fill="#0d111d"
             opacity="0.92"
           />
-          <!-- Coastal highway light trail -->
           <path d="M0 285 Q400 255 820 282 T1200 272" fill="none" stroke="url(#roadGlow)" stroke-width="3" />
           <path d="M0 296 Q450 270 860 295 T1200 288" fill="none" stroke="#ff5e6c" stroke-width="1.5" opacity="0.45" />
         </svg>
       </div>
 
-      <!-- 5-Slide Top Showcase Carousel (replace SVGs with your own official images in images/ folder) -->
+      <!-- 5-Slide Top Showcase Carousel -->
       <div class="container hero-slider-wrap reveal">
         <div
           class="hero-slider"
@@ -116,9 +134,9 @@
           tabindex="0"
         >
           <div class="hero-slider__track">
-            <!-- Slide 1: Replace SVG with <img src="images/slide-1.jpg" alt="Vice City sunset skyline"> if desired -->
+            <!-- Slide 1 -->
             <article class="hero-slide is-active" aria-hidden="false">
-             <img class="hero-slide__art" src="https://i.postimg.cc/sDzScxjj/Official-Cover-Art-landscape.jpg" alt="Vice City coastal sunset" />
+              <img class="hero-slide__art" src="https://i.postimg.cc/sDzScxjj/Official-Cover-Art-landscape.jpg" alt="Vice City coastal sunset" />
               <div class="hero-slide__caption">
                 <span class="badge badge--sunset">Slide 1 of 5 &bull; Official Launch</span>
                 <h2>Grand Theft Auto VI &mdash; Vice City &amp; Leonida</h2>
@@ -128,8 +146,7 @@
 
             <!-- Slide 2 -->
             <article class="hero-slide" aria-hidden="true">
-              <img class="hero-slide__art" src="https://i.postimg.cc/BvrF8cM7/grand-theft-auto-vi-3840x2160-27827.jpg
-" alt="Vice City coastal sunset" />
+              <img class="hero-slide__art" src="https://i.postimg.cc/BvrF8cM7/grand-theft-auto-vi-3840x2160-27827.jpg" alt="Vice City coastal sunset" />
               <div class="hero-slide__caption">
                 <span class="badge badge--aqua">Slide 2 of 5 &bull; Platforms</span>
                 <h2>Confirmed Consoles: PS5 &amp; Xbox Series X|S</h2>
@@ -139,9 +156,7 @@
 
             <!-- Slide 3 -->
             <article class="hero-slide" aria-hidden="true">
-             <img class="hero-slide__art" src="https://i.postimg.cc/7Pg32dvJ/grand-theft-auto-vi-3840x2160-27824.jpg
-
-" alt="Vice City coastal sunset" />
+              <img class="hero-slide__art" src="https://i.postimg.cc/7Pg32dvJ/grand-theft-auto-vi-3840x2160-27824.jpg" alt="Vice City coastal sunset" />
               <div class="hero-slide__caption">
                 <span class="badge badge--magenta">Slide 3 of 5 &bull; Storage</span>
                 <h2>Up to 212 GB Storage Required</h2>
@@ -149,19 +164,9 @@
               </div>
             </article>
 
-            <!-- Slide 4 -->
+            <!-- Slide 4 (Cleaned up stray SVG tags) -->
             <article class="hero-slide" aria-hidden="true">
               <img class="hero-slide__art" src="https://i.postimg.cc/fbGd3jBH/jason-gta-6-assault-3840x2160-27826.jpg" alt="Vice City coastal sunset" />
-              <div class="hero-slide__caption">
-                <span class="badge badge--sunset">Slide 4 of 5 &bull; India Pricing</span>
-                <h2>Standard (₹5,999) &amp; Ultimate (₹7,499)</h2>
-                <p>Verified on PlayStation Store India and Xbox India Store (Last checked: Nov 19, 2026).</p>
-              </div>
-                  </linearGradient>
-                </defs>
-                <rect width="1200" height="420" fill="url(#s4bg)" />
-                <path d="M0 300 L1200 220 L1200 420 L0 420 Z" fill="#0b0d14" opacity="0.85" />
-              </svg>
               <div class="hero-slide__caption">
                 <span class="badge badge--sunset">Slide 4 of 5 &bull; India Pricing</span>
                 <h2>Standard (₹5,999) &amp; Ultimate (₹7,499)</h2>
@@ -347,7 +352,6 @@
           </p>
         </div>
 
-        <!-- Safety Warning -->
         <div class="callout callout--warning reveal" role="alert">
           <h3>Avoid Unofficial Installers &amp; Pirated Links</h3>
           <p>
@@ -357,7 +361,6 @@
           </p>
         </div>
 
-        <!-- Compatibility Table -->
         <div class="table-wrap reveal">
           <table class="compat-table">
             <caption class="sr-only">
@@ -423,7 +426,6 @@
           </table>
         </div>
 
-        <!-- Official Store Cards -->
         <div class="card-grid card-grid--3 store-cards">
           <article class="card reveal">
             <h3>PlayStation Store (India)</h3>
@@ -484,10 +486,10 @@
         </div>
 
         <div class="card-grid card-grid--2">
-          <!-- Official Media Gallery Link Card with Original SVG Art -->
+          <!-- Official Media Gallery Link Card -->
           <article class="card visual-card reveal">
             <div class="visual-card__art" aria-hidden="true">
-              <img src="https://i.postimg.cc/4dR7Fs73/Jason-and-Lucia-16-05-d133mx68ku.avif        " alt="Official GTA VI screenshot" />
+              <img src="https://i.postimg.cc/4dR7Fs73/Jason-and-Lucia-16-05-d133mx68ku.avif" alt="Official GTA VI screenshot" />
             </div>
             <div class="visual-card__body">
               <span class="badge badge--aqua">Official Media</span>
@@ -507,91 +509,92 @@
             </div>
           </article>
 
-          <!-- Fan-Made Map Concept Card (Clearly Labeled) -->
           <!-- Working Interactive Map & Official Guide Card -->
-           
-<article class="card visual-card reveal">
-  <div class="visual-card__art">
-   <div class="map-widget" id="map-widget">
-  <a
-    class="map-widget__goto"
-    href="https://www.ign.com/maps/gta-6/leonida"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Go To Map
-  </a>
+          <article class="card visual-card reveal">
+            <div class="visual-card__art">
+              <div class="map-widget" id="map-widget">
+                <a
+                  class="map-widget__goto"
+                  href="https://www.ign.com/maps/gta-6/leonida"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Go To Map
+                </a>
 
-  <div class="map-widget__zoom">
-    <button id="map-zoom-in" type="button" aria-label="Zoom in">+</button>
-    <button id="map-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
-  </div>
+                <div class="map-widget__zoom">
+                  <button id="map-zoom-in" type="button" aria-label="Zoom in">+</button>
+                  <button id="map-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+                </div>
 
-  <button
-    id="map-fullscreen"
-    class="map-widget__fs"
-    type="button"
-    aria-label="Toggle fullscreen map"
-  >
-    &#x26F6;
-  </button>
+                <button
+                  id="map-fullscreen"
+                  class="map-widget__fs"
+                  type="button"
+                  aria-label="Toggle fullscreen map"
+                >
+                  &#x26F6;
+                </button>
 
-  <div class="map-widget__viewport" id="map-viewport">
-    <img
-      id="map-image"
-      src="https://i.redd.it/i6uvpzmjvk2i1.jpeg"
-      alt="Interactive Leonida Map"
-      draggable="false"
-    />
-  </div>
-</div>
-  </div>
+                <div class="map-widget__viewport" id="map-viewport">
+                  <img
+                    id="map-image"
+                    src="https://i.redd.it/i6uvpzmjvk2i1.jpeg"
+                    alt="Interactive Leonida Map"
+                    draggable="false"
+                  />
+                </div>
+              </div>
+            </div>
 
-  <div class="visual-card__body">
-    <span class="badge badge--aqua">Interactive Map &amp; Official Guide</span>
-    <h3>Leonida Map, Walkthrough &amp; Collectibles</h3>
-    <p>
-      Explore thousands of map markers, story mission walkthroughs, beginner tips, and 100% completion checklists via IGN&rsquo;s official Rockstar-collaborated guide:
-    </p>
+            <div class="visual-card__body">
+              <span class="badge badge--aqua">Interactive Map &amp; Official Guide</span>
+              <h3>Leonida Map, Walkthrough &amp; Collectibles</h3>
+              <p>
+                Explore thousands of map markers, story mission walkthroughs, beginner tips, and 100% completion checklists via IGN&rsquo;s official Rockstar-collaborated guide:
+              </p>
 
-    <ul class="guide-links">
-      <li>
-        <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener noreferrer">
-          <strong>Interactive Leonida Map</strong> &mdash; Stunts, shops, vehicles, and activities
-        </a>
-      </li>
-      <li>
-        <a href="https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks" target="_blank" rel="noopener noreferrer">
-          <strong>Beginners Guides &amp; Tips</strong> &mdash; 67 tips and tricks for starting out
-        </a>
-      </li>
-      <li>
-        <a href="https://www.ign.com/wikis/gta-6/Chapter_1_Guide_and_Tips" target="_blank" rel="noopener noreferrer">
-          <strong>Walkthrough</strong> &mdash; Chapter-by-chapter missions, choices, and missables
-        </a>
-      </li>
-      <li>
-        <a href="https://www.ign.com/wikis/gta-6/Collectibles_and_Collections" target="_blank" rel="noopener noreferrer">
-          <strong>Collectibles &amp; Collections</strong> &mdash; Collectible Cards, Kenton&rsquo;s Treasures, WAiNK, and Street Art
-        </a>
-      </li>
-      <li>
-        <a href="https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide" target="_blank" rel="noopener noreferrer">
-          <strong>100% Completion Guide</strong> &mdash; Full checklist for trophies and achievements
-        </a>
-      </li>
-    </ul>
+              <ul class="guide-links">
+                <li>
+                  <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener noreferrer">
+                    <strong>Interactive Leonida Map</strong> &mdash; Stunts, shops, vehicles, and activities
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.ign.com/wikis/gta-6/Beginner%27s_Guide_-_67_Tips_and_Tricks" target="_blank" rel="noopener noreferrer">
+                    <strong>Beginners Guides &amp; Tips</strong> &mdash; 67 tips and tricks for starting out
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.ign.com/wikis/gta-6/Chapter_1_Guide_and_Tips" target="_blank" rel="noopener noreferrer">
+                    <strong>Walkthrough</strong> &mdash; Chapter-by-chapter missions, choices, and missables
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.ign.com/wikis/gta-6/Collectibles_and_Collections" target="_blank" rel="noopener noreferrer">
+                    <strong>Collectibles &amp; Collections</strong> &mdash; Collectible Cards, Kenton&rsquo;s Treasures, WAiNK, and Street Art
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.ign.com/wikis/gta-6/GTA_6_100_Percent_Guide" target="_blank" rel="noopener noreferrer">
+                    <strong>100% Completion Guide</strong> &mdash; Full checklist for trophies and achievements
+                  </a>
+                </li>
+              </ul>
 
-    <a
-      class="btn btn--primary"
-      href="https://www.ign.com/maps/gta-6/leonida"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Open Interactive Leonida Map
-    </a>
-  </div>
-</article>
+              <a
+                class="btn btn--primary"
+                href="https://www.ign.com/maps/gta-6/leonida"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Interactive Leonida Map
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- 5. GTA V ARCHIVE SECTION -->
     <section id="gta-v-archive" class="section section--alt">
@@ -725,12 +728,11 @@
 
             <button class="btn btn--primary" type="submit">Subscribe</button>
 
-            <!-- Live status region for accessible feedback -->
             <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite"></p>
           </form>
 
           <p class="newsletter-privacy-note">
-            <strong>Privacy &amp; Live-Launch Note:</strong> This first version is a frontend preview and does
+            <strong>Privacy &amp; Live-Launch Note:</strong> This first version is a frontend preview and
             not store or send email addresses. Before going live, the site will need a full privacy notice,
             explicit subscriber consent, secure server-side subscriber storage, and a working unsubscribe option.
           </p>
