@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYZONE – Take a Break. Play Something Fun.</title>
+<style>
+:root{--bg:#0b0d1a;--p:#7c5cff;--c:#22d3ee;--t:#e8eaf6;--m:#8b90b5;--card:#151932}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 15% 0,#2a1b6e,transparent 40%),radial-gradient(circle at 90% 15%,#0b4f6c,transparent 35%),var(--bg);color:var(--t);min-height:100vh;-webkit-tap-highlight-color:transparent}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;border-bottom:1px solid #ffffff14;position:sticky;top:0;background:#0b0d1acc;backdrop-filter:blur(10px);z-index:5}
+.logo{font-weight:900;font-size:1.5rem;letter-spacing:2px;background:linear-gradient(90deg,var(--p),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--m);font-size:.8rem}
+button{font:inherit;color:var(--t);background:#232850;border:1px solid #ffffff1f;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;transition:.2s;touch-action:manipulation}
+button:hover{transform:translateY(-2px);background:#2d3366}
+button:disabled{opacity:.5;cursor:default;transform:none}
+button.pri{background:linear-gradient(90deg,var(--p),#5b8cff);border:0}
+main{max-width:960px;margin:auto;padding:22px 14px 40px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem)}
+.sub{color:var(--m);margin:6px 0 16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--card);padding:10px 16px;border-radius:12px;border:1px solid #ffffff12;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:20px;padding:20px;transition:.25s;animation:up .5s both}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px #7c5cff44}
+.ico{font-size:2.6rem}
+.card h3{margin:8px 0 4px}.card p{color:var(--m);font-size:.9rem;min-height:40px}
+.best{margin:10px 0;color:var(--c);font-size:.85rem}
+.vs{display:inline-block;background:linear-gradient(90deg,#ff4d6d,#ff9f1c);color:#fff;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.hide{display:none!important}
+.panel{background:var(--card);border:1px solid #ffffff14;border-radius:20px;padding:20px;margin-top:14px;text-align:center;animation:up .4s both}
+.ins{color:var(--m);font-size:.88rem;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0}
+.msg{margin:10px 0;min-height:1.5em;font-weight:600}
+select,input{font:inherit;background:#0f1230;color:var(--t);border:1px solid #ffffff2a;border-radius:10px;padding:10px;min-height:44px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto}
+.cell{aspect-ratio:1;font-size:2.4rem;font-weight:900;padding:0}
+.cell.win,.card2.done{background:#12b76a;animation:pop .5s}
+.big{font-size:3rem;padding:14px 20px}
+.pick{display:flex;justify-content:center;gap:20px;font-size:3.4rem;margin:12px 0}
+.shake{animation:shake .4s infinite}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:auto}
+.card2{aspect-ratio:1;font-size:2rem;padding:0;background:#2d3366}
+.card2.up{background:#4a3fa8;transform:rotateY(0)}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:330px;margin:auto}
+.hole{aspect-ratio:1;border-radius:50%;background:radial-gradient(#3b2a1a,#1a110a);font-size:2.6rem;padding:0;border:3px solid #5a3d24}
+canvas{background:#0a0c1f;border:2px solid #ffffff22;border-radius:12px;max-width:100%;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px}
+.dpad button{padding:0;min-height:56px;font-size:1.4rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.chips span{background:#232850;border-radius:8px;padding:3px 9px;font-size:.85rem}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{50%{transform:scale(1.15)}}
+@keyframes shake{25%{transform:translateY(-8px) rotate(-8deg)}75%{transform:translateY(8px) rotate(8deg)}}
+@media(max-width:480px){.pick{font-size:2.6rem}}
+</style></head><body>
+<header>
+ <div><div class="logo">🎮 PLAYZONE</div><div class="tag">Take a Break. Play Something Fun.</div></div>
+ <div class="row" style="margin:0"><button id="bs" class="ui"></button><button id="bm" class="ui"></button></div>
+</header>
+<main>
+ <section id="home">
+  <h1>Welcome to PLAYZONE</h1>
+  <p class="sub">Choose your game and enjoy your free time.</p>
+  <div class="stats"><div class="stat">🎲 Total games: <b>6</b></div><div class="stat">🕹️ Games played: <b id="pl">0</b></div></div>
+  <div class="grid" id="gr"></div>
+ </section>
+ <section id="gm" class="hide">
+  <button class="ui" id="bk">← Back to Games</button>
+  <div class="panel"><h2 id="gt"></h2><div id="g"></div></div>
+ </section>
+</main>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+/* ---------- Storage ---------- */
+let S; try { S = JSON.parse(localStorage.getItem('pz')); } catch (e) {}
+S = Object.assign({ best: {}, played: 0, sound: 1, music: 1 }, S || {});
+const save = () => { try { localStorage.setItem('pz', JSON.stringify(S)); } catch (e) {} };
+const played = () => { S.played++; save(); };
+// store best score; low=true means smaller is better
+const setBest = (k, v, low) => { if (S.best[k] == null || (low ? v < S.best[k] : v > S.best[k])) { S.best[k] = v; save(); } };
+
+/* ---------- Sound (Web Audio, created only after user interaction) ---------- */
+let AC, lastSnd = 0, musicId = null;
+const actx = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+function tone(f, d = .1, t = 'sine', v = .08, dl = 0) {
+  const a = actx(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + dl;
+  o.type = t; o.frequency.value = f;
+  g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.001, s + d);
+  o.connect(g); g.connect(a.destination); o.start(s); o.stop(s + d + .02);
+}
+const seq = (fs, t) => fs.map((f, i) => [f, .12, t || 'sine', .08, i * .11]);
+const SF = {
+  click: [[700, .04, 'square', .04]], start: seq([400, 600, 800]), me: [[520, .08, 'triangle']],
+  cpu: [[300, .1, 'sawtooth', .05]], win: seq([523, 659, 784, 1047]), lose: seq([400, 330, 260, 200], 'sawtooth'),
+  draw: seq([400, 400]), score: [[880, .07, 'square', .05]], over: seq([300, 250, 200, 120], 'square'),
+  flip: [[500, .05, 'triangle']], ok: seq([660, 880]), bad: [[180, .2, 'sawtooth']],
+  hit: [[200, .08, 'square', .1], [500, .08, 'square', .06, .04]], hi: [[800, .12, 'triangle']],
+  lo: [[300, .12, 'triangle']], tick: [[1000, .04, 'square', .03]]
+};
+// throttled so sounds don't pile up
+function snd(n) {
+  if (!S.sound) return;
+  const now = performance.now(); if (now - lastSnd < 40) return; lastSnd = now;
+  SF[n].forEach(x => tone(...x));
+}
+const NOTES = [262, 330, 392, 330, 294, 349, 440, 349];
+function music() {
+  clearInterval(musicId); musicId = null;
+  if (!S.music || !AC) return;
+  let i = 0; musicId = setInterval(() => { if (S.sound) tone(NOTES[i++ % 8], .25, 'triangle', .02); }, 320);
+}
+function ctrl() {
+  $('#bs').textContent = S.sound ? '🔊 Sound ON' : '🔇 Sound OFF';
+  $('#bm').textContent = S.music ? '🎵 Music ON' : '🎵 Music OFF';
+}
+$('#bs').onclick = () => { S.sound ^= 1; save(); ctrl(); };
+$('#bm').onclick = () => { S.music ^= 1; save(); ctrl(); actx(); music(); };
+// first user touch unlocks audio (browser autoplay rules)
+document.addEventListener('pointerdown', () => { if (!AC) { actx(); music(); } }, { once: true });
+document.addEventListener('click', e => { if (e.target.closest('.ui')) snd('click'); });
+
+/* ---------- Timer + listener cleanup so nothing runs in background ---------- */
+const T = []; let offs = [];
+const tm = (f, ms) => { const i = setTimeout(f, ms); T.push(i); return i; };
+const iv = (f, ms) => { const i = setInterval(f, ms); T.push(i); return i; };
+const key = f => { document.addEventListener('keydown', f); offs.push(() => document.removeEventListener('keydown', f)); };
+function stopAll() { T.forEach(i => { clearTimeout(i); clearInterval(i); }); T.length = 0; offs.forEach(f => f()); offs = []; }
+const G = h => { $('#g').innerHTML = h; };
+
+/* ================= GAME 1: TIC TAC TOE (vs Computer, minimax) ================= */
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const winL = b => { for (const l of LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return l; return null; };
+// minimax: O (computer) maximizes, X (human) minimizes; depth prefers faster wins
+function mm(b, p, d) {
+  const w = winL(b); if (w) return b[w[0]] === 'O' ? 10 - d : d - 10;
+  if (b.every(Boolean)) return 0;
+  let best = p === 'O' ? -99 : 99;
+  for (let i = 0; i < 9; i++) if (!b[i]) {
+    b[i] = p; const s = mm(b, p === 'O' ? 'X' : 'O', d + 1); b[i] = null;
+    best = p === 'O' ? Math.max(best, s) : Math.min(best, s);
+  }
+  return best;
+}
+function ttt() {
+  let b, turn, over, hl, lvl = 'hard', sc = { x: 0, o: 0, d: 0 };
+  G(`<p class="ins">You are X, computer is O. Get 3 in a row to win!</p>
+  <div class="row"><label>Level: <select id="lv"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard" selected>Hard</option></select></label></div>
+  <div id="st" class="msg"></div><div id="bd" class="board"></div><div id="sc" class="msg"></div>
+  <button id="rs" class="pri ui">Restart</button>`);
+  const bd = $('#bd');
+  function draw() {
+    bd.innerHTML = '';
+    b.forEach((v, i) => { const c = document.createElement('button'); c.className = 'cell' + (hl && hl.includes(i) ? ' win' : ''); c.textContent = v || ''; c.onclick = () => play(i); bd.appendChild(c); });
+    $('#st').textContent = over || (turn === 'X' ? 'Your turn (X)' : 'Computer thinking… (O)');
+    $('#sc').textContent = `You ${sc.x} · Computer ${sc.o} · Draws ${sc.d}`;
+  }
+  function init() { b = Array(9).fill(null); turn = 'X'; over = ''; hl = null; snd('start'); draw(); }
+  function end() {
+    const w = winL(b);
+    if (w) { hl = w; if (b[w[0]] === 'X') { sc.x++; over = '🎉 You win!'; snd('win'); setBest('ttt', sc.x); } else { sc.o++; over = '💻 Computer wins!'; snd('lose'); } }
+    else if (b.every(Boolean)) { sc.d++; over = "🤝 It's a draw!"; snd('draw'); }
+    else return 0;
+    played(); draw(); return 1;
+  }
+  function play(i) { if (over || turn !== 'X' || b[i]) return; b[i] = 'X'; snd('me'); if (end()) return; turn = 'O'; draw(); tm(cpu, 500); }
+  function cpu() {
+    const em = b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    let m;
+    if (lvl === 'easy' || (lvl === 'medium' && Math.random() < .5)) m = em[Math.random() * em.length | 0];
+    else { let bs = -99; em.forEach(i => { b[i] = 'O'; const s = mm(b, 'X', 1); b[i] = null; if (s > bs) { bs = s; m = i; } }); }
+    b[m] = 'O'; snd('cpu'); if (end()) return; turn = 'X'; draw();
+  }
+  $('#lv').onchange = e => { lvl = e.target.value; sc = { x: 0, o: 0, d: 0 }; init(); };
+  $('#rs').onclick = init; init();
+}
+
+/* ================= GAME 2: ROCK PAPER SCISSORS ================= */
+function rps() {
+  const E = ['✊', '✋', '✌️'], N = ['Rock', 'Paper', 'Scissors'];
+  let w = 0, l = 0, d = 0, st = 0;
+  G(`<p class="ins">Pick one. Computer picks randomly. Rock beats Scissors, Scissors beats Paper, Paper beats Rock.</p>
+  <div class="pick"><div id="you">❔</div><div style="font-size:1.5rem;align-self:center">VS</div><div id="cp">❔</div></div>
+  <div id="rs" class="msg">Choose your move!</div>
+  <div class="row" id="ch">${E.map((e, i) => `<button class="big" data-i="${i}" title="${N[i]}">${e}</button>`).join('')}</div>
+  <div id="sc" class="msg"></div><button id="pa" class="pri ui">Play Again</button>`);
+  const score = () => $('#sc').textContent = `Wins ${w} · Losses ${l} · Draws ${d} · Streak ${st}`;
+  const btns = [...document.querySelectorAll('#ch button')];
+  function reset() { $('#you').textContent = '❔'; $('#cp').textContent = '❔'; $('#rs').textContent = 'Choose your move!'; btns.forEach(b => b.disabled = false); snd('start'); }
+  btns.forEach(b => b.onclick = () => {
+    const me = +b.dataset.i, cp = Math.random() * 3 | 0;
+    btns.forEach(x => x.disabled = true); snd('me');
+    $('#you').textContent = E[me]; $('#cp').textContent = '🤖'; $('#cp').classList.add('shake'); $('#rs').textContent = 'Computer is choosing…';
+    tm(() => {
+      $('#cp').classList.remove('shake'); $('#cp').textContent = E[cp]; snd('cpu');
+      tm(() => {
+        let r;
+        if (me === cp) { d++; st = 0; r = '🤝 Draw!'; snd('draw'); }
+        else if ((me + 2) % 3 === cp) { w++; st++; r = `🎉 You win! ${N[me]} beats ${N[cp]}`; snd('win'); setBest('rps', st); }
+        else { l++; st = 0; r = `💻 You lose! ${N[cp]} beats ${N[me]}`; snd('lose'); }
+        $('#rs').textContent = r; $('#rs').style.animation = 'pop .5s'; tm(() => $('#rs').style.animation = '', 600);
+        played(); score();
+      }, 350);
+    }, 700);
+  });
+  $('#pa').onclick = reset; score();
+}
+
+/* ================= GAME 3: SNAKE ================= */
+function snake() {
+  const N = 15, C = 20;
+  G(`<p class="ins">Arrow keys / WASD / on-screen buttons. Eat food, avoid walls and yourself.</p>
+  <div class="msg">Score: <b id="s">0</b> · Best: <b id="b">${S.best.snake || 0}</b></div>
+  <canvas id="cv" width="300" height="300"></canvas><div id="ms" class="msg"></div>
+  <div class="row"><button id="st" class="pri ui">Start</button><button id="pa" class="ui">Pause</button><button id="rs" class="ui">Restart</button></div>
+  <div class="dpad"><span></span><button data-d="0,-1">⬆️</button><span></span><button data-d="-1,0">⬅️</button><button data-d="0,1">⬇️</button><button data-d="1,0">➡️</button></div>`);
+  const cv = $('#cv').getContext('2d');
+  let s, d, nd, f, sc, run, dead, loop;
+  function food() { do f = { x: Math.random() * N | 0, y: Math.random() * N | 0 }; while (s.some(p => p.x === f.x && p.y === f.y)); }
+  function draw() {
+    cv.fillStyle = '#0a0c1f'; cv.fillRect(0, 0, 300, 300);
+    cv.fillStyle = '#ff4d6d'; cv.beginPath(); cv.arc(f.x * C + 10, f.y * C + 10, 8, 0, 7); cv.fill();
+    s.forEach((p, i) => { cv.fillStyle = i ? '#22d3ee' : '#7c5cff'; cv.fillRect(p.x * C + 1, p.y * C + 1, C - 2, C - 2); });
+  }
+  function reset() { clearInterval(loop); s = [{ x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 }]; d = nd = { x: 1, y: 0 }; sc = 0; run = 0; dead = 0; food(); draw(); $('#s').textContent = 0; $('#ms').textContent = 'Press Start or any direction'; }
+  function end() {
+    clearInterval(loop); run = 0; dead = 1; snd('over'); played(); setBest('snake', sc);
+    $('#b').textContent = S.best.snake; $('#ms').textContent = `💀 Game Over! Score: ${sc}`;
+  }
+  function step() {
+    d = nd; const h = { x: s[0].x + d.x, y: s[0].y + d.y };
+    if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || s.some(p => p.x === h.x && p.y === h.y)) { end(); return; }
+    s.unshift(h);
+    if (h.x === f.x && h.y === f.y) { sc++; snd('score'); food(); $('#s').textContent = sc; } else s.pop();
+    draw();
+  }
+  function start() { if (dead) reset(); if (run) return; run = 1; snd('start'); $('#ms').textContent = ''; loop = iv(step, 120); T.push(loop); }
+  function dir(x, y) { if (x !== -d.x || y !== -d.y) nd = { x, y }; if (!run && !dead) start(); }
+  $('#st').onclick = start;
+  $('#pa').onclick = () => { if (run) { run = 0; clearInterval(loop); $('#ms').textContent = '⏸️ Paused'; } };
+  $('#rs').onclick = () => { reset(); start(); };
+  document.querySelectorAll('.dpad button').forEach(b => b.onclick = () => { const [x, y] = b.dataset.d.split(',').map(Number); dir(x, y); });
+  key(e => {
+    const m = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[e.key.length > 1 ? e.key : e.key.toLowerCase()];
+    if (m) { e.preventDefault(); dir(...m); }
+  });
+  reset();
+}
+
+/* ================= GAME 4: MEMORY MATCH ================= */
+function memory() {
+  const EM = ['🍎', '🐶', '🚀', '⚽', '🎸', '🍕', '🌟', '🐱'];
+  let cards, open, lock, moves, matched, time, tid;
+  G(`<p class="ins">Flip two cards. Match all 8 pairs in the fewest moves.</p>
+  <div class="msg">Moves: <b id="mv">0</b> · Time: <b id="tt">0</b>s · Best: <b>${S.best.mem != null ? S.best.mem + ' moves' : '—'}</b></div>
+  <div class="mem" id="mb"></div><div id="ms" class="msg"></div><button id="rs" class="pri ui">Restart</button>`);
+  function draw() {
+    const mb = $('#mb'); mb.innerHTML = '';
+    cards.forEach((c, i) => { const b = document.createElement('button'); b.className = 'card2' + (c.up || c.done ? ' up' : '') + (c.done ? ' done' : ''); b.textContent = c.up || c.done ? c.e : '❓'; b.onclick = () => flip(i); mb.appendChild(b); });
+    $('#mv').textContent = moves; $('#tt').textContent = time;
+  }
+  function init() {
+    clearInterval(tid); tid = null;
+    cards = [...EM, ...EM].sort(() => Math.random() - .5).map(e => ({ e, up: 0, done: 0 }));
+    open = []; lock = 0; moves = 0; matched = 0; time = 0; $('#ms').textContent = ''; snd('start'); draw();
+  }
+  function flip(i) {
+    const c = cards[i]; if (lock || c.up || c.done) return;
+    if (!tid) tid = iv(() => { time++; $('#tt').textContent = time; }, 1000);
+    c.up = 1; open.push(i); snd('flip');
+    if (open.length === 2) {
+      moves++; const [a, b] = open;
+      if (cards[a].e === cards[b].e) {
+        cards[a].done = cards[b].done = 1; cards[a].up = cards[b].up = 0; open = []; matched++; snd('ok');
+        if (matched === 8) { clearInterval(tid); snd('win'); played(); setBest('mem', moves, true); $('#ms').textContent = `🎉 Congratulations! ${moves} moves in ${time}s`; }
+      } else { lock = 1; tm(() => { cards[a].up = cards[b].up = 0; open = []; lock = 0; snd('bad'); draw(); }, 800); }
+    }
+    draw();
+  }
+  $('#rs').onclick = init; init();
+}
+
+/* ================= GAME 5: NUMBER GUESSING (vs Computer's secret number) ================= */
+function guess() {
+  let max = 100, n, att, prev, done;
+  G(`<p class="ins">Computer has a secret number. I'll tell you if your guess is too high or too low.</p>
+  <div class="row"><label>Mode: <select id="df"><option value="50">Easy (1–50)</option><option value="100" selected>Medium (1–100)</option><option value="500">Hard (1–500)</option></select></label></div>
+  <div class="row"><input id="in" type="number" inputmode="numeric" placeholder="Your guess"><button id="go" class="pri ui">Guess</button></div>
+  <div id="hn" class="msg"></div><div class="msg">Attempts: <b id="at">0</b> · Best: <b id="bs2"></b></div>
+  <div class="chips" id="pv"></div><br><button id="rs" class="ui">Restart</button>`);
+  const showBest = () => $('#bs2').textContent = S.best['g' + max] != null ? S.best['g' + max] : '—';
+  function init() { n = 1 + Math.random() * max | 0; att = 0; prev = []; done = 0; $('#hn').textContent = `Guess a number between 1 and ${max}`; $('#at').textContent = 0; $('#pv').innerHTML = ''; $('#in').value = ''; showBest(); snd('start'); }
+  function go() {
+    if (done) return; const v = parseInt($('#in').value, 10), h = $('#hn');
+    if (isNaN(v) || v < 1 || v > max) { h.textContent = `Enter a number from 1 to ${max}`; return; }
+    att++; prev.push(v); $('#at').textContent = att; $('#in').value = '';
+    $('#pv').innerHTML = prev.map(x => `<span>${x}</span>`).join('');
+    if (v === n) { done = 1; h.textContent = `🎉 Correct Answer! Found in ${att} attempts`; snd('win'); played(); setBest('g' + max, att, true); showBest(); }
+    else if (v > n) { h.textContent = '⬇️ Too High!'; snd('hi'); } else { h.textContent = '⬆️ Too Low!'; snd('lo'); }
+    $('#in').focus();
+  }
+  $('#df').onchange = e => { max = +e.target.value; init(); };
+  $('#go').onclick = go; $('#rs').onclick = init;
+  $('#in').onkeydown = e => { if (e.key === 'Enter') go(); };
+  init();
+}
+
+/* ================= GAME 6: WHACK-A-MOLE ================= */
+function whack() {
+  let sc, t, run, mole, mt;
+  G(`<p class="ins">Tap the mole 🐹 as fast as you can. 30 seconds. It gets faster!</p>
+  <div class="msg">Score: <b id="s">0</b> · Time: <b id="t">30</b>s · Best: <b id="b">${S.best.whack || 0}</b></div>
+  <div class="holes" id="hs">${[...Array(9)].map((_, i) => `<button class="hole" data-i="${i}"></button>`).join('')}</div>
+  <div id="ms" class="msg"></div>
+  <div class="row"><button id="st" class="pri ui">Start</button><button id="rs" class="ui">Restart</button></div>`);
+  const hs = [...document.querySelectorAll('.hole')];
+  const show = i => hs.forEach((h, k) => h.textContent = k === i ? '🐹' : '');
+  function spawn() {
+    if (!run) return;
+    let i; do i = Math.random() * 9 | 0; while (i === mole); mole = i; show(i);
+    const stay = Math.max(420, 950 - (30 - t) * 18); // faster as time passes
+    mt = tm(() => { mole = -1; show(-1); mt = tm(spawn, 180); }, stay);
+  }
+  function end() {
+    run = 0; clearTimeout(mt); show(-1); snd('over'); played(); setBest('whack', sc);
+    $('#b').textContent = S.best.whack; $('#ms').textContent = `⏱️ Time's up! Final score: ${sc}`;
+  }
+  function start() {
+    stopAll(); sc = 0; t = 30; run = 1; mole = -1; $('#s').textContent = 0; $('#t').textContent = 30; $('#ms').textContent = ''; snd('start');
+    iv(() => { t--; $('#t').textContent = t; if (t <= 5 && t > 0) snd('tick'); if (t <= 0) { stopAll(); end(); } }, 1000);
+    tm(spawn, 500);
+  }
+  hs.forEach(h => h.onclick = () => {
+    if (!run || +h.dataset.i !== mole) return;
+    sc++; $('#s').textContent = sc; snd('hit'); mole = -1; show(-1); clearTimeout(mt); mt = tm(spawn, 150);
+  });
+  $('#st').onclick = start; $('#rs').onclick = start;
+  show(-1);
+}
+
+/* ---------- Navigation ---------- */
+const GAMES = [
+  { id: 'ttt', n: 'Tic Tac Toe', e: '❌⭕', d: 'Beat the minimax computer on 3 levels.', vs: 1, run: ttt, f: v => v + ' wins' },
+  { id: 'rps', n: 'Rock Paper Scissors', e: '✊', d: 'Outsmart the computer, build a streak.', vs: 1, run: rps, f: v => v + ' streak' },
+  { id: 'snake', n: 'Snake', e: '🐍', d: 'Classic snake with keyboard and touch.', run: snake, f: v => v + ' pts' },
+  { id: 'mem', n: 'Memory Match', e: '🧠', d: 'Match 8 pairs in the fewest moves.', run: memory, f: v => v + ' moves' },
+  { id: 'guess', n: 'Number Guessing', e: '🔢', d: "Find the computer's secret number.", vs: 1, run: guess, f: () => { const k = ['g50', 'g100', 'g500'].map(x => S.best[x]).filter(x => x != null); return k.length ? Math.min(...k) + ' tries' : null; } },
+  { id: 'whack', n: 'Whack-a-Mole', e: '🐹', d: '30 seconds of fast mole whacking.', run: whack, f: v => v + ' pts' }
+];
+function home() {
+  $('#pl').textContent = S.played;
+  $('#gr').innerHTML = GAMES.map((g, i) => {
+    const v = g.id === 'guess' ? g.f() : (S.best[g.id] != null ? g.f(S.best[g.id]) : null);
+    return `<div class="card" style="animation-delay:${i * 70}ms"><div class="ico">${g.e}</div>
+    <h3>${g.n}${g.vs ? '<span class="vs">VS COMPUTER</span>' : ''}</h3><p>${g.d}</p>
+    <div class="best">🏆 Best: ${v || '—'}</div><button class="pri ui" data-g="${g.id}">Play Now</button></div>`;
+  }).join('');
+}
+$('#gr').onclick = e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const g = GAMES.find(x => x.id === b.dataset.g);
+  stopAll(); $('#home').classList.add('hide'); $('#gm').classList.remove('hide');
+  $('#gt').innerHTML = g.e + ' ' + g.n + (g.vs ? '<span class="vs">VS COMPUTER</span>' : '');
+  g.run(); scrollTo(0, 0);
+};
+$('#bk').onclick = () => { stopAll(); G(''); $('#gm').classList.add('hide'); $('#home').classList.remove('hide'); home(); };
+ctrl(); home();
+})();
+</script></body></html>
