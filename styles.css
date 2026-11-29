@@ -1070,3 +1070,170 @@ a:hover {
   height: 40px;
 }
 
+/* =========================================
+   DARK / LIGHT THEME TOGGLE & LIGHT PALETTE
+   ========================================= */
+
+/* Toggle Button Styling */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+/* Default Dark Mode: show Sun icon (to switch to Light), hide Moon */
+.theme-toggle__icon--moon {
+  display: none;
+}
+.theme-toggle__icon--sun {
+  display: inline;
+}
+
+/* Light Mode Active: show Moon icon (to switch to Dark), hide Sun */
+[data-theme="light"] .theme-toggle {
+  border-color: rgba(15, 23, 42, 0.18);
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+[data-theme="light"] .theme-toggle:hover {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .theme-toggle__icon--sun {
+  display: none;
+}
+[data-theme="light"] .theme-toggle__icon--moon {
+  display: inline;
+}
+
+/* Smooth transition across theme changes */
+body,
+.site-header,
+.section,
+.section--alt,
+.card,
+.featured-card,
+.newsletter-box,
+.compat-table {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-alt: #eef2f6;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+[data-theme="light"] .disclaimer-banner {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .site-header {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .brand__text strong,
+[data-theme="light"] .nav-list a,
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .brand__text small,
+[data-theme="light"] .section-header__sub,
+[data-theme="light"] .hero__lead,
+[data-theme="light"] .card p,
+[data-theme="light"] .small-meta,
+[data-theme="light"] .meta-note {
+  color: #475569;
+}
+
+[data-theme="light"] .nav-toggle__bar {
+  background-color: #0f172a;
+}
+
+[data-theme="light"] .hero {
+  background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+}
+
+[data-theme="light"] .hero__art {
+  opacity: 0.22;
+}
+
+[data-theme="light"] .section--alt {
+  background-color: #eef2f6;
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .featured-card,
+[data-theme="light"] .newsletter-box,
+[data-theme="light"] .table-wrap {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .compat-table th,
+[data-theme="light"] .compat-table td {
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #1e293b;
+}
+
+[data-theme="light"] .compat-table thead th {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+[data-theme="light"] .callout--warning {
+  background-color: #fef3c7;
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+[data-theme="light"] .callout--disclaimer {
+  background-color: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #1e293b;
+}
+
+[data-theme="light"] .newsletter-form input[type="email"] {
+  background-color: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+[data-theme="light"] .site-footer {
+  background-color: #e2e8f0;
+  color: #334155;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
