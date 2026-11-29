@@ -318,4 +318,37 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { passive: false }
   );
+/* =========================================
+   DARK / LIGHT THEME TOGGLE
+   ========================================= */
+(function initThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (!toggleBtn) return;
 
+  const labelEl = toggleBtn.querySelector('.theme-toggle__label');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      toggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+      if (labelEl) labelEl.textContent = 'Dark';
+    } else {
+      root.removeAttribute('data-theme');
+      toggleBtn.setAttribute('aria-label', 'Switch to light mode');
+      if (labelEl) labelEl.textContent = 'Light';
+    }
+  }
+
+  // Sync button state on initial load
+  const initialTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  applyTheme(initialTheme);
+
+  // Toggle on click and save preference
+  toggleBtn.addEventListener('click', () => {
+    const isLight = root.getAttribute('data-theme') === 'light';
+    const nextTheme = isLight ? 'dark' : 'light';
+    applyTheme(nextTheme);
+    localStorage.setItem('theme', nextTheme);
+  });
+})();
