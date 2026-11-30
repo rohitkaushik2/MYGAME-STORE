@@ -1,0 +1,262 @@
+<!doctype html>
+<!--
+  MYGAME STORE: News page
+  Put this file in the same folder as your index.html (the MYGAME-STORE repository).
+  To add a story: copy one { ... } block inside the NEWS list near the bottom of this file,
+  paste it at the top of the list, and change the date, type, title, text and link.
+  Only add verified, official news and keep the "Last checked" date up to date.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | MYGAME STORE: Independent GTA VI News &amp; Updates</title>
+<meta name="description" content="Verified official Grand Theft Auto VI news, support notices and guides. Independent fan site, not affiliated with Rockstar Games or Take-Two Interactive.">
+<style>
+:root{
+  --bg:#fff8f3;--surface:#ffffff;--text:#22152e;--muted:#64527a;--line:#e6d6e0;
+  --pink:#c81d65;--teal:#0b7a76;--orange:#a85200;--purple:#6b3fc0;--focus:#c81d65;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#130a26;--surface:#1e1238;--text:#f6eefc;--muted:#c3b3d6;--line:#3a2a5c;
+  --pink:#ff7ab3;--teal:#3ee6d8;--orange:#ffb25c;--purple:#b99bff;--focus:#ffb25c;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:var(--pink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--text);padding:8px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+.notice{background:#22152e;color:#f6eefc;font-size:.85rem;padding:8px 0;text-align:center}
+.notice strong{color:#ffb25c}
+
+header.site{border-bottom:1px solid var(--line);background:var(--surface)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 0}
+.brand{display:grid;text-decoration:none;color:var(--text);line-height:1.15}
+.brand b{font-size:1.35rem;letter-spacing:.02em}
+.brand span{font-size:.8rem;color:var(--muted)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--text);font-weight:600;font-size:.95rem}
+nav a:hover{background:var(--bg)}
+nav a[aria-current="page"]{background:var(--pink);color:#fff}
+:root[data-theme="dark"] nav a[aria-current="page"]{color:#22152e}
+.theme{font:inherit;font-weight:600;cursor:pointer;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+
+.hero{padding:34px 0 10px}
+.eyebrow{margin:0 0 6px;color:var(--pink);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+h1{margin:0 0 10px;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05}
+.lead{margin:0;max-width:60ch;color:var(--muted)}
+.checked{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+
+.feature{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:360px;margin:22px 0 8px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#ff3d8b,#7a2cff 60%,#1a0b3d)}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(19,10,38,.95) 0%,rgba(19,10,38,.65) 45%,rgba(19,10,38,.1) 100%)}
+.feature .in{position:relative;z-index:1;padding:26px;max-width:760px}
+.tag{display:inline-block;background:#ffb25c;color:#22152e;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.feature h2{margin:12px 0 8px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.1}
+.feature p{margin:0 0 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0 0 14px;padding:0;font-size:.95rem}
+.facts b{color:#ffb25c}
+.feature a{color:#fff;font-weight:700}
+
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.tools h2{margin:0;font-size:1.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;cursor:pointer;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#22152e}
+.count{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-bottom:40px}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted)}
+.badge{font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:999px;border:1px solid currentColor;color:var(--purple)}
+.b-official-release{color:var(--pink)}
+.b-official-support{color:var(--teal)}
+.b-official-newswire{color:var(--orange)}
+.card h3{margin:0;font-size:1.15rem;line-height:1.25}
+.card p{margin:0;color:var(--muted)}
+.card .checked{margin:0;font-size:.85rem}
+.more{margin-top:auto;font-weight:700;text-decoration:none}
+.more:hover{text-decoration:underline}
+.empty{grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+
+footer.site{border-top:1px solid var(--line);background:var(--surface);padding:26px 0 34px;font-size:.92rem;color:var(--muted)}
+footer.site p{margin:0 0 10px;max-width:70ch}
+footer.site a{font-weight:600}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+
+<div class="notice"><div class="wrap"><strong>Independent Fan Site.</strong> Not affiliated with Rockstar Games or Take-Two Interactive. All facts are checked against official sources.</div></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html#home"><b>MYGAME STORE</b><span>Independent GTA VI News &amp; Updates</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="gamesupdate.html">Play Online Games</a></li>
+        <li><a href="index.html#download-guide">Device Guide</a></li>
+        <li><a href="index.html#gallery-map">Gallery &amp; Map</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-pressed="false">🌙 Dark</button>
+  </div>
+</header>
+
+<main id="main-content" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Official updates &amp; starter guides</p>
+    <h1>Latest News</h1>
+    <p class="lead">Only verified official announcements and clearly labeled guide cards appear here. No rumors or invented dates.</p>
+    <p class="checked">Last checked against official Rockstar, PlayStation, and Xbox pages: November 19, 2026</p>
+  </section>
+
+  <section class="feature" aria-labelledby="feat-title">
+    <img src="https://i.postimg.cc/sDzScxjj/Official-Cover-Art-landscape.jpg" alt="Grand Theft Auto VI official cover art" loading="lazy" onerror="this.remove()">
+    <div class="in">
+      <span class="tag">Featured · Nov 19, 2026</span>
+      <h2 id="feat-title">Grand Theft Auto VI Launches on PS5 &amp; Xbox Series X|S</h2>
+      <p>Rockstar Games lists <strong>November 19, 2026</strong> as the release date for <em>Grand Theft Auto VI</em> on PlayStation 5 and Xbox Series X|S, following Jason and Lucia across Vice City and the state of Leonida.</p>
+      <ul class="facts">
+        <li><b>Platforms:</b> PlayStation 5 &amp; Xbox Series X|S</li>
+        <li><b>Storage:</b> Up to 212 GB required</li>
+        <li><b>PC / Mobile:</b> Not confirmed</li>
+      </ul>
+      <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">Read on Rockstar Games Official Page →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="all-title">
+    <div class="tools">
+      <h2 id="all-title">All stories</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter stories by type"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>MYGAME STORE</strong>: Independent fan site; not affiliated with Rockstar Games or Take-Two Interactive.</p>
+    <p>Grand Theft Auto, Grand Theft Auto VI, Vice City, and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. This site does not host game files or sell software.</p>
+    <p><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">Rockstar GTA VI</a> · <a href="https://support.rockstargames.com/VI" target="_blank" rel="noopener">Rockstar Support</a> · <a href="#main-content">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+/* ===== YOUR NEWS LIST: add new stories at the top =====
+   date    : YYYY-MM-DD
+   type    : Official Release, Official Support, Official Newswire, Guide (any new name works too)
+   link    : full https:// address for official sources, or a page of your own site
+   checked : optional "Last checked" date shown on the card
+   internal: true if the link is a page on your own site (opens in the same tab)
+*/
+const NEWS = [
+  {
+    date: '2026-11-19',
+    type: 'Official Release',
+    title: 'Grand Theft Auto VI Official Hub & Launch Window',
+    text: 'Rockstar Games’ official GTA VI portal confirms the November 19, 2026 launch on PlayStation 5 and Xbox Series X|S, with the story set in Vice City and across the state of Leonida.',
+    link: 'https://www.rockstargames.com/VI',
+    cta: 'Visit Rockstar Games GTA VI'
+  },
+  {
+    date: '2026-11-19',
+    type: 'Official Newswire',
+    title: 'Grand Theft Auto VI: The Album Announced',
+    text: 'Rockstar Games announced the official soundtrack album created in partnership with Atlantic Records, scheduled to release alongside the game on November 19.',
+    link: 'https://www.rockstargames.com/newswire/article/7599a881942544/announcing-grand-theft-auto-vi-the-album-coming-november-19',
+    cta: 'Read Official Newswire Post'
+  },
+  {
+    date: '2026-11-19',
+    type: 'Guide',
+    title: 'India Storefront Editions & Pricing Guide',
+    text: 'A starter breakdown comparing the Standard Edition (₹5,999) and Ultimate Edition (₹7,499) currently listed on PlayStation Store India and the Xbox India Store.',
+    link: 'index.html#download-guide',
+    cta: 'Jump to Device & Price Table',
+    checked: 'Nov 19, 2026',
+    internal: true
+  },
+  {
+    date: '2026-11-03',
+    type: 'Official Support',
+    title: 'Pre-Load & 212 GB Installation Requirements',
+    text: 'Rockstar Support advises players that installing Grand Theft Auto VI may require up to 212 GB of available storage space depending on your console.',
+    link: 'https://support.rockstargames.com/articles/M6h7B5fJZMwG1dnzQkt4Z/grand-theft-auto-vi-installation-requirements',
+    cta: 'Check Rockstar Installation Support'
+  }
+];
+/* ===== end of news list ===== */
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+
+const stories = NEWS.slice().sort((a, b) => b.date.localeCompare(a.date));
+const types = [...new Set(stories.map(n => n.type))];
+let current = 'All';
+
+function render() {
+  const list = current === 'All' ? stories : stories.filter(n => n.type === current);
+  $('count').textContent = 'Showing ' + list.length + ' of ' + stories.length + ' stories';
+  $('grid').innerHTML = list.length ? list.map(n =>
+    '<article class="card">' +
+      '<div class="meta"><span class="badge b-' + slug(n.type) + '">' + esc(n.type) + '</span><time datetime="' + esc(n.date) + '">' + fmt(n.date) + '</time></div>' +
+      '<h3>' + esc(n.title) + '</h3>' +
+      '<p>' + esc(n.text) + '</p>' +
+      (n.checked ? '<p class="checked">Last checked: ' + esc(n.checked) + '</p>' : '') +
+      '<a class="more" href="' + esc(n.link) + '"' + (n.internal ? '' : ' target="_blank" rel="noopener"') + '>' + esc(n.cta) + ' →</a>' +
+    '</article>'
+  ).join('') : '<p class="empty">No stories in this category yet.</p>';
+}
+
+function chips() {
+  $('chips').innerHTML = ['All', ...types].map(t =>
+    '<button class="chip" type="button" data-t="' + esc(t) + '" aria-pressed="' + (t === current) + '">' + esc(t) + '</button>'
+  ).join('');
+  $('chips').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    current = b.dataset.t;
+    chips(); render();
+  }));
+}
+
+/* Light / dark theme */
+(function theme() {
+  const root = document.documentElement, btn = $('theme');
+  let t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  function apply(v) {
+    root.dataset.theme = v;
+    btn.textContent = v === 'dark' ? '☀️ Light' : '🌙 Dark';
+    btn.setAttribute('aria-pressed', String(v === 'dark'));
+  }
+  apply(t);
+  btn.addEventListener('click', () => {
+    t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+})();
+
+chips();
+render();
+</script>
+</body>
+</html>
